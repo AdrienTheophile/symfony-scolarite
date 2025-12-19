@@ -1,0 +1,23 @@
+{% extends 'base-scolarite.html.twig' %}
+
+{% block title %}Modifier Diplome{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4" style="border-left: 1px solid #dee2e6; border-right: 1px solid #dee2e6">
+
+    <h1 class="text-info">Modifier le Diplome</h1>
+
+    {{ include('diplome/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <div class="btn-actions">
+
+        <a href="{{ path('app_diplome_index') }}" class="btn btn-info">Retour à la liste</a>
+
+        {{ include('diplome/_delete_form.html.twig') }}
+        
+    </div>
+
+</div>
+
+{% endblock %}

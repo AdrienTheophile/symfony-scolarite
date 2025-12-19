@@ -1,3 +1,38 @@
-body {
-    background-color: skyblue;
+.photo-club {
+    width: 10%;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: row;
+}
+
+.create-sport {
+    margin: 1%;
+}
+
+.create-athlete {
+    margin: 1%;
+}
+
+button {
+    margin-bottom: 1%;
+}
+
+.img-logo, .img-profil, .img-etudiant, .img-diplome { 
+    width: 50px;
+    height: 50px;
+}
+
+.logo-sport {
+    width: 250px;
+    height: 250px;
+}
+
+.btn-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
 }

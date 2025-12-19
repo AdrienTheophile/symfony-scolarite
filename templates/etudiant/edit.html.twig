@@ -1,0 +1,23 @@
+{% extends 'base-scolarite.html.twig' %}
+
+{% block title %}Modifier Etudiant{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4" style="border-left: 1px solid #dee2e6; border-right: 1px solid #dee2e6">
+
+    <h1 class="text-info">Modifier l'Etudiant</h1>
+
+    {{ include('etudiant/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <div class="btn-actions">
+
+        <a href="{{ path('app_etudiant_index') }}" class="btn btn-info">Retour à la liste</a>
+
+        {{ include('etudiant/_delete_form.html.twig') }}
+
+    </div>
+
+</div>
+
+{% endblock %}

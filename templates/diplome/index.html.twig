@@ -1,0 +1,77 @@
+{% extends 'base-scolarite.html.twig' %}
+
+{% block title %}Liste des Diplômes{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4 mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-info">Liste des Diplômes</h1>
+        <a href="{{ path('app_diplome_new') }}" class="btn btn-info">Ajouter un diplôme</a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-white d-flex align-items-center justify-content-between">
+            <h6 class="m-0 fw-bold text-info">Diplômes</h6>
+            <span class="badge bg-info">{{ diplomes|length }} diplômes</span>
+        </div>
+        
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Id</th>
+                            <th>Titre</th>
+                            <th>Niveau</th>
+                            <th>Slug</th>
+                            <th>Date de Création</th>
+                            <th class="text-center">Photo</th>
+                            <th class="text-end pe-5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for diplome in diplomes %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-muted">{{ diplome.id }}</td>
+                            
+                            <td>
+                                <span class="fw-bold">{{ diplome.titre }}</span>
+                            </td>
+                            
+                            <td>
+                                <span class="badge bg-light text-dark border">{{ diplome.niveau }}</span>
+                            </td>
+                            
+                            <td class="fst-italic text-muted small">{{ diplome.slug }}</td>
+                            
+                            <td>{{ diplome.dateCreation | date('d/m/Y') }}</td>
+                            
+                            <td class="text-center">
+                                <img src="{{ diplome.photo }}" class="img-diplome" alt="Image Diplome">
+                            </td>
+                            
+                            <td class="text-end pe-4">
+                                <div class="btn-group">
+                                    <a href="{{ path('app_diplome_show', {'id': diplome.id}) }}" class="btn btn-sm btn-outline-dark">Voir</a>
+                                    <a href="{{ path('app_diplome_edit', {'id': diplome.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                Aucun résultat trouvé
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

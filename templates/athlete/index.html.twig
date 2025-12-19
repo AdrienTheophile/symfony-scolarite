@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Athlete index{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4" style="border-left: 1px solid #dee2e6; border-right: 1px solid #dee2e6">
+
+    <h1>Liste des Athletes</h1>
+
+    <a href="{{ path('app_athlete_new') }}" class="btn btn-primary" >Ajouter un athlète</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Dtn</th>
+                <th>Sexe</th>
+                <th>Email</th>
+                <th>Tph</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>Nationalite</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for athlete in athletes %}
+            <tr>
+                <td>{{ athlete.id }}</td>
+                <td>{{ athlete.nom }}</td>
+                <td>{{ athlete.prenom }}</td>
+                <td>{{ athlete.dtn ? athlete.dtn|date('Y-m-d') : '' }}</td>
+                <td>{{ athlete.sexe }}</td>
+                <td>{{ athlete.email }}</td>
+                <td>{{ athlete.tph }}</td>
+                <td>{{ athlete.createdAt ? athlete.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ athlete.updatedAt ? athlete.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ athlete.nationalite }}</td>
+                <td>
+                    <a href="{{ path('app_athlete_show', {'id': athlete.id}) }}">show</a>
+                    <a href="{{ path('app_athlete_edit', {'id': athlete.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="11">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+
+</div>
+{% endblock %}

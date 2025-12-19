@@ -1,0 +1,17 @@
+{% extends 'base-scolarite.html.twig' %}
+
+{% block title %}Nouvel Etudiant{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4" style="border-left: 1px solid #dee2e6; border-right: 1px solid #dee2e6">
+
+    <h1 class="text-info">Ajout d'un Etudiant</h1>
+
+    {{ include('etudiant/_form.html.twig') }}
+
+    <a href="{{ path('app_etudiant_index') }}" class="btn btn-info">Retour à la liste</a>
+
+</div>
+
+{% endblock %}

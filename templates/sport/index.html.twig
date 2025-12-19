@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Sports{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4" style="border-left: 1px solid #dee2e6; border-right: 1px solid #dee2e6">
+
+    <h1>Liste des Sports</h1><br>
+    
+    <h3>{{ sports | length }} sport(s) trouvé(s)</h3>
+        
+    <a href="{{ path('app_sport_new') }}" class="btn btn-primary">Ajouter un sport</a>
+    
+    <table class="table">
+        <thead>
+            <td>ID</td>
+            <td>Nb Athlètes associés</td>
+            <td>Nom</td>
+            <td>Image</td>
+            <td>Description</td>
+            <td>Famille de sport</td>
+            <td>Actions</td>
+        </thead>
+
+        {% for s in sports %}   
+            <tr>
+                <td>{{s.id}}</td>
+                <td>{{s.athletes | length}}</td> 
+                <td>{{s.nom}}</td>
+                <td>
+                    <img src="{{s.logo}}" alt="Image" class="img-logo" />
+                </td>
+                <td>
+                    <a href="{{ path('app_sport_slug', {'slug': s.slug}) }}">{{s.description}}</a>
+                </td>
+                <td>{{s.famille.nom}}</td>
+                <td>
+                    <a href="{{ path('app_sport_show', {'id': s.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                    <a href="{{ path('app_sport_edit', {'id': s.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td>Aucun sport n'a été trouvé</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock %}

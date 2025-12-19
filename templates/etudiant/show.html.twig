@@ -1,0 +1,126 @@
+{% extends 'base-scolarite.html.twig' %}
+
+{% block title %}Détails Étudiant{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4 mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-info">
+            {{ etudiant.nom | upper }} {{ etudiant.prenom }}
+        </h1>
+        <a href="{{ path('app_etudiant_index') }}" class="btn btn-outline-secondary">
+            Retour
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-white">
+            <h6 class="m-0 fw-bold text-info">Informations Personnelles</h6>
+        </div>
+        
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <tbody>
+                    <tr>
+                        <th class="ps-4 w-25">Id</th>
+                        <td>{{ etudiant.id }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4">Photo</th>
+                        <td>
+                            {% if etudiant.photo %}
+                                <img src="{{ etudiant.photo }}" class="img-etudiant">
+                            {% else %}
+                                <span class="badge bg-secondary">NA</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4">Date de Naissance</th>
+                        <td>{{ etudiant.dateNaissance ? etudiant.dateNaissance|date('d/m/Y') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4">Lieu de Naissance</th>
+                        <td>{{ etudiant.lieuNaissance }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4">Sexe</th>
+                        <td>{{ etudiant.sexe }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4">Email</th>
+                        <td>{{ etudiant.email }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4">Téléphone</th>
+                        <td>{{ etudiant.tph }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4">Nationalité</th>
+                        <td>{{ etudiant.nationalite }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card-footer bg-white">
+            <div class="d-flex gap-2">
+                <a href="{{ path('app_etudiant_edit', {'id': etudiant.id}) }}" class="btn btn-info">Modifier</a>
+                {{ include('etudiant/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+
+    {% if etudiant.diplomes|length > 0 %}
+    
+        <div class="card shadow mb-4">
+            <div class="card-header bg-white d-flex align-items-center justify-content-between">
+                <h6 class="m-0 fw-bold text-info">Diplômes Obtenus</h6>
+                <span class="badge bg-info rounded-pill">{{ etudiant.diplomes|length }}</span>
+            </div>
+            
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Titre</th>
+                                <th>Niveau</th>
+                                <th>Slug</th>
+                                <th>Date Obtention</th>
+                                <th class="text-center">Aperçu</th>
+                                <th class="text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in etudiant.diplomes %}
+                                <tr>
+                                    <td class="ps-4 fw-bold">{{ d.titre }}</td>
+                                    <td>{{ d.niveau }}</td>
+                                    <td>{{ d.slug }}</td>
+                                    <td>{{ d.dateCreation|date('d/m/Y') }}</td>
+                                    <td class="text-center">
+                                        <img src="{{ d.photo }}" class="img-diplome">
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a href="{{ path('app_diplome_show', {'id': d.id}) }}" class="btn btn-sm btn-outline-info">Voir</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="alert alert-light border text-center">
+            Cet étudiant n'a pas encore de diplôme enregistré.
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

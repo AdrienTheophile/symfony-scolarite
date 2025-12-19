@@ -1,0 +1,17 @@
+{% extends 'base-scolarite.html.twig' %}
+
+{% block title %}Nouveau Diplome{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4" style="border-left: 1px solid #dee2e6; border-right: 1px solid #dee2e6">
+
+    <h1 class="text-info">Ajout d'un Diplome</h1>
+
+    {{ include('diplome/_form.html.twig') }}
+
+    <a href="{{ path('app_diplome_index') }}" class="btn btn-info">Retour à la liste</a>
+
+</div>
+
+{% endblock %}

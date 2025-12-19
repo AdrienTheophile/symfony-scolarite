@@ -1,0 +1,91 @@
+{% extends 'base-scolarite.html.twig' %}
+
+{% block title %}Liste des Étudiants{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4 mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-info">Liste des Étudiants</h1>
+        <a href="{{ path('app_etudiant_new') }}" class="btn btn-info">Ajouter un étudiant</a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-white d-flex align-items-center justify-content-between">
+            <h6 class="m-0 fw-bold text-info">Annuaire</h6>
+            <span class="badge bg-info">{{ etudiants|length }} étudiants</span>
+        </div>
+        
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Id</th>
+                            <th>Nom & Prénom</th>
+                            <th>Date Naissance</th>
+                            <th>Sexe</th>
+                            <th>Contact</th>
+                            <th>Nationalité</th>
+                            <th class="text-center">Photo</th>
+                            <th class="text-end pe-5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for etudiant in etudiants %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-muted">{{ etudiant.id }}</td>
+                            
+                            <td>
+                                <span class="fw-bold">{{ etudiant.nom | upper }}</span> {{ etudiant.prenom }}
+                            </td>
+                            
+                            <td>{{ etudiant.dateNaissance | date('d/m/Y') }}</td>
+                            
+                            <td>
+                                {% if etudiant.sexe == 'M' %}
+                                    <span class="badge bg-info">M</span>
+                                {% elseif etudiant.sexe == 'F' %}
+                                    <span class="badge bg-danger">F</span>
+                                {% else %}
+                                    {{ etudiant.sexe }}
+                                {% endif %}
+                            </td>
+                            
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold small">{{ etudiant.email }}</span>
+                                    <span class="small text-muted">{{ etudiant.tph }}</span>
+                                </div>
+                            </td>
+                            
+                            <td>{{ etudiant.nationalite }}</td>
+                            
+                            <td class="text-center">
+                                <img src="{{ etudiant.photo }}" class="img-etudiant" alt="Image Etudiant">
+                            </td>
+                            
+                            <td class="text-end pe-4">
+                                <div class="btn-group">
+                                    <a href="{{ path('app_etudiant_show', {'id': etudiant.id}) }}" class="btn btn-sm btn-outline-dark">Voir</a>
+                                    <a href="{{ path('app_etudiant_edit', {'id': etudiant.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                Aucun résultat trouvé
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

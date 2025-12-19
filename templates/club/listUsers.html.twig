@@ -1,0 +1,26 @@
+<div class="cards">
+
+    {% for user in users %}
+    
+        <div class="card" style="width: 18rem;">
+            <img src="{{ user.image }}" alt="image user" class="card-img-top"/>
+            
+            <div class="card-body">
+                {{user.nom}} a {{user.age}} ans donc cette personne est ...
+
+                {% if user.age >= 18 %} 
+                    <strong> majeure </strong>
+                {% elseif user.age < 10 %}
+                    <strong> un enfant </strong>
+                {% else %}
+                    <strong> mineure </strong>
+                {% endif %}
+
+                <p>Elle a été enregistrée le {{user.date | date('d/m/Y')}} </p>
+            </div>
+        </div>
+
+    {% endfor %}
+
+</div>
+

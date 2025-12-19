@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Athlete{% endblock %}
+
+{% block body %}
+
+    <div class="container-fluid px-4">
+
+        <h1>Athlete : {{ athlete.nom }} {{ athlete.prenom }}</h1>
+
+        <table class="table table-striped">
+            <tbody>
+                <tr>
+                    <th>Nom</th>
+                    <td>{{ athlete.nom }}</td>
+                </tr>
+                <tr>
+                    <th>Prenom</th>
+                    <td>{{ athlete.prenom }}</td>
+                </tr>
+                <tr>
+                    <th>Date de naissance</th>
+                    <td>{{ athlete.dtn ? athlete.dtn|date('Y-m-d') : '' }}</td>
+                </tr>
+                <tr>
+                    <th>Sexe</th>
+                    <td>{{ athlete.sexe }}</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>{{ athlete.email }}</td>
+                </tr>
+                <tr>
+                    <th>Téléphone</th>
+                    <td>{{ athlete.tph }}</td>
+                </tr>
+                <tr>
+                    <th>Nationalite</th>
+                    <td>{{ athlete.nationalite }}</td>
+                </tr>
+                <tr>
+                    <th>Date de création</th>
+                    <td>{{ athlete.createdAt ? athlete.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                </tr>
+                <tr>
+                    <th>Dernière mise à jour</th>
+                    <td>{{ athlete.updatedAt ? athlete.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        {% if athlete.sports|length > 0 %}
+
+            <h1>Liste des Sports pratiqués</h1>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr> 
+                        <th>Nom du sport</th>
+                        <th>Description</th>
+                        <th>Logo</th>
+                        <th>Famille</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in athlete.sports %}   
+                        <tr>
+                            <td>{{ s.nom }}</td>
+                            <td>{{ s.description }}</td>
+                            <td>
+                                <img src="{{ s.logo }}" alt="Aucun Logo" class="img-profil" />
+                            </td> 
+                            <td>{{ s.famille.nom }}</td>
+                            <td>
+                                <!-- On appelle la vue de show sport avec l'id  -->
+                                <a href="{{ path('app_sport_show', {'id': s.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            <div class="alert alert-info mt-4">
+                <h3>Aucun sport pratiqués</h3>
+            </div>
+        {% endif %}
+
+
+        <a href="{{ path('app_athlete_edit', {'id': athlete.id}) }}" class="btn btn-sm btn-info">Modifier</a>
+        
+        <a href="{{ path('app_athlete_index') }}" class="btn btn-sm btn-info">Retour à la liste</a>
+
+    </div>
+{% endblock %}
+

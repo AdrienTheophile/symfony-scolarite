@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello Test Param{% endblock %}
+
+{% block body %}
+    <h1>Année Bissextile</h1>
+    <p>{{annee}} + 2025 = {{date}}</p> <!-- Affichage de la variable date -->
+
+    {% if bissextile %} <!-- Condition si la variable bissextile est true -->
+        <p>✅ L'année {{date}} est bissextile !</p>
+    {% else %}
+        <p>❌ L'année {{date}} n'est pas bissextile !</p>
+    {% endif %}
+
+{% endblock %}   

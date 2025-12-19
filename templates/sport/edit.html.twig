@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Sport{% endblock %}
+
+{% block body %}
+
+    <div class="create-sport">
+
+        <h1>Modification d'un sport</h1>
+
+        {{ form_start(form) }}
+
+            {{ form_widget(form) }}
+            <button class="btn btn-sm btn-primary">{{ button_label|default('Sauver') }}</button>
+
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_sport_delete', {'id': sport.id}) }}" class="btn btn-sm btn-primary">Suprimer le sport</a>
+
+        <br><br>
+
+        <a href="{{ path('app_sport_index') }}" class="btn btn-sm btn-primary">Retour à la liste</a>
+
+    </div>
+
+{% endblock %}

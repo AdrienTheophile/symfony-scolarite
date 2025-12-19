@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title> {% block title %}Scolarite{% endblock %} </title>
+		{% block stylesheets %}
+			<link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/cerulean/bootstrap.min.css" rel="stylesheet">
+		{% endblock %}
+		{% block javascripts %}
+			{% block importmap %} {{ importmap('app') }} {% endblock %}
+			<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+		{% endblock %}
+	</head>
+	<body
+		class="d-flex flex-column min-vh-100">
+		{# Navbar Bootstrap avec menu #}
+		<nav class="navbar navbar-dark bg-info sticky-top shadow-sm">   
+			<div class="container-fluid d-flex flex-column align-items-center py-3">
+				
+				<div class="text-white  fw-bold text-center fs-3">
+					<a class="nav-link active" href="/scolarite">Application de Gestion Universitaire</a>
+				</div>
+
+				<ul class="navbar-nav flex-row gap-4 fs-5">
+					<li class="nav-item"> <a class="nav-link active" href="/etudiant">Étudiants</a> </li>
+					<li class="nav-item"> <a class="nav-link active" href="/diplome">Diplômes</a> </li>
+					<li class="nav-item"> <a class="nav-link active" href="/promotion">Promotions</a> </li>
+				</ul>
+
+			</div>
+		</nav>
+
+		{# Contenu principal avec espacement Bootstrap #}
+		<main class="flex-grow-1">
+			<div class="py-4"> 
+				<div class="container">
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            {# alert-{{ label }} permet d'avoir la couleur verte pour 'success' ou rouge pour 'danger' #}
+                            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+				
+				{% block body %}{% endblock %} 
+			</div>
+		</main>
+
+			{# Footer Bootstrap simplifié #}
+		<footer class="bg-dark text-white py-2 mt-auto">
+			<div class="container text-center"> <small class="text-white-50">©
+						{{ "now"|date("Y") }} - Tous droits réservés</small>
+			</div>
+		</footer>
+	</body>
+</html>

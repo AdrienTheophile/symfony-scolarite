@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello Test Twig{% endblock %}
+
+{% block body %}
+    <h1>{{titre | title}}</h1>
+
+    {{ include('club/listUsers.html.twig', {users: users}) }}
+    <!-- Permet l'inclusion du fichier listUsers avec en parametre les users -->
+{% endblock %}   

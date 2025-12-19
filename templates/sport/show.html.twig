@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sport{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid px-4">
+
+    {# 1. Vérification que le sport existe #}
+    {% if sport %}
+        <h1>Sport</h1>
+
+        {# Tableau des détails du Sport #}
+        <table class="table table-striped">
+            <tr>
+                <th>Nom</th>
+                <td>{{ sport.nom }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ sport.description }}</td>
+            </tr>
+            <tr>
+                <th>Image</th>
+                <td>
+                    <img src="{{ sport.logo }}" alt="Logo sport" class="logo-sport"/>
+                </td>
+            </tr>
+            <tr>
+                <th>Famille</th>
+                <td>{{ sport.famille.nom }}</td>
+            </tr>
+            <tr>
+                <th>Date de création</th>
+                <td>{{ sport.createdAt|date('d/m/Y') }}</td>
+            </tr>
+        </table>
+
+        <br>
+
+        {# 2. Vérification s'il y a des athlètes AVANT de créer le tableau #}
+        {% if sport.athletes|length > 0 %}
+
+            <h1>Liste des Athlètes associés à ce sport</h1>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr> <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Date de naissance</th>
+                        <th>Sexe</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in sport.athletes %}   
+                        <tr>
+                            <td>{{ a.nom }}</td>
+                            <td>{{ a.prenom }}</td>
+                            <td>{{ a.dtn|date('d/m/Y') }}</td>
+                            <td>{{ a.sexe }}</td>
+                            <td>
+                                {# Vérification : l'athlète a-t-il un profil ET une image ? #}
+                                {% if a.profil and a.profil.image %}
+                                    <img src="{{ a.profil.image }}" alt="Photo de {{ a.prenom }}" class="img-profil" />
+                                {% else %}
+                                    <span class="text-muted">Aucune image</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <!-- On appelle la vue de show athlete avec l'id -->
+                                <a href="{{ path('app_athlete_show', {'id': a.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            {# S'il n'y a pas d'athlètes, on affiche juste ce message #}
+            <div class="alert alert-info mt-4">
+                <h3>Aucun athlète n'est associé à ce sport pour le moment.</h3>
+            </div>
+        {% endif %}
+
+    {% else %}
+        {# Si l'ID du sport est invalide #}
+        <h1>Aucun sport trouvé</h1>
+    {% endif %}
+    
+</div>
+
+{% endblock %}
